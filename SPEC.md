@@ -76,6 +76,26 @@ Investigación y opiniones de expertos solo si son relevantes para estas áreas.
 - **Dependencias:** gestionadas con `uv` (`pyproject.toml` + `uv sync`)
 - **Ejecución:** siempre dentro del entorno virtual (`.venv/`)
 
+## Modelos (LLM)
+
+**Proveedor:** OpenRouter
+
+Cada agente puede usar un modelo diferente según sus necesidades:
+
+| Agente | Modelo sugerido | Razón |
+|--------|-----------------|-------|
+| `extractor` | Modelo rápido/barato | Búsqueda y extracción, no requiere razonamiento complejo |
+| `processor` | Modelo potente | Resume, filtra y agrupa — necesita buen razonamiento |
+| `deliver` | Modelo estándar | Formateo y entrega simple |
+
+**Configuración:** Cada agente define su `llm` en `agents.yaml` con el formato de OpenRouter (`provider/model`).
+
+**Variables de entorno:**
+```
+OPENROUTER_API_KEY=sk-or-...
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+```
+
 ## Reglas de Codificación Python
 
 - **No hardcodear** — toda configuración sensible va en `.env`
