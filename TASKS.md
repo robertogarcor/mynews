@@ -6,3 +6,4 @@
 4. [x] Crear skill CrewAI para OpenCode — 2026-06-19
 5. [x] Crear CHANGELOG.md — 2026-06-19
 6. [x] Crear TASKS.md — 2026-06-19
+7. [x] Implementar pipeline CrewAI completo — 2026-06-19

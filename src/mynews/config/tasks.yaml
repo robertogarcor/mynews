@@ -1,0 +1,36 @@
+extract_task:
+  description: >
+    Search YouTube channels and RSS feeds for the latest AI news.
+    For YouTube, fetch recent videos from each channel's RSS feed.
+    For RSS feeds, parse the latest entries. Focus on major AI
+    developments, product launches, research papers, and industry news.
+    Return a structured list of news items with title, source, URL,
+    date, and brief description.
+  expected_output: >
+    A structured list of news items with title, source, URL,
+    date, and brief description for each item found.
+  agent: extractor
+
+process_task:
+  description: >
+    Take the extracted news data and create a concise summary.
+    Group related stories, remove duplicates, and highlight
+    the top 5-10 most important AI news items. Format the output
+    as a newsletter with clear sections: New Tools & Products,
+    Updates & Features, Agents & Automation. Each item should
+    have a title, brief description, and source link.
+  expected_output: >
+    A markdown-formatted AI news newsletter with clear sections,
+    headlines, and brief summaries for each story.
+  agent: processor
+
+deliver_task:
+  description: >
+    Send the AI news summary via email to the configured recipient.
+    Use the email tool to send a well-formatted newsletter with
+    a proper subject line containing today's date. The email body
+    should be the processed markdown summary.
+  expected_output: >
+    Confirmation that the email was sent successfully with the
+    recipient address and subject line.
+  agent: deliver

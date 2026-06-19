@@ -1,0 +1,25 @@
+[project]
+name = "mynews"
+version = "0.1.0"
+description = "AI News Pipeline powered by CrewAI"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai>=0.102.0",
+    "crewai-tools>=0.1.0",
+    "python-dotenv>=1.0.0",
+    "feedparser>=6.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[tool.crewai]
+type = "crew"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

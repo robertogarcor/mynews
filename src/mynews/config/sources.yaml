@@ -1,0 +1,15 @@
+youtube_channels:
+  - name: Two Minute Papers
+    channel_id: UCbfYPyITM-8l7tCEIBIOf_Q
+  - name: Matt Wolfe
+    channel_id: UCzLUPQb1BBf_9KIFfPFKTOg
+  - name: AI Explained
+    channel_id: UCNJ1Ymd5yFuUPtn21xtRbbw
+  - name: The AI Grid
+    channel_id: UCH8aL7FzrN8bDdkFLqiVnSQ
+
+rss_feeds:
+  - name: MarkTechPost
+    url: https://www.marktechpost.com/feed/
+  - name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
