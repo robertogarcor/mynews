@@ -7,3 +7,4 @@
 5. [x] Crear CHANGELOG.md — 2026-06-19
 6. [x] Crear TASKS.md — 2026-06-19
 7. [x] Implementar pipeline CrewAI completo — 2026-06-19
+8. [ ] Configurar modelos OpenRouter en agents (lee de .env)

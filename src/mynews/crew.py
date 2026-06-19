@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 import yaml
 from pathlib import Path
 
@@ -35,26 +37,29 @@ class MiNewsCrew:
     @agent
     def extractor(self) -> Agent:
         """Create the extractor agent."""
-        return Agent(
-            config=self.agents_config["extractor"],
-            verbose=True,
+        config = dict(self.agents_config["extractor"])
+        config["llm"] = os.environ.get(
+            "OPENROUTER_MODEL_EXTRACTOR", "openrouter/google/gemini-2.0-flash-001"
         )
+        return Agent(config=config, verbose=True)
 
     @agent
     def processor(self) -> Agent:
         """Create the processor agent."""
-        return Agent(
-            config=self.agents_config["processor"],
-            verbose=True,
+        config = dict(self.agents_config["processor"])
+        config["llm"] = os.environ.get(
+            "OPENROUTER_MODEL_PROCESSOR", "openrouter/anthropic/claude-sonnet-4"
         )
+        return Agent(config=config, verbose=True)
 
     @agent
     def deliver(self) -> Agent:
         """Create the deliver agent."""
-        return Agent(
-            config=self.agents_config["deliver"],
-            verbose=True,
+        config = dict(self.agents_config["deliver"])
+        config["llm"] = os.environ.get(
+            "OPENROUTER_MODEL_DELIVER", "openrouter/openai/gpt-4o-mini"
         )
+        return Agent(config=config, verbose=True)
 
     @task
     def extract_task(self) -> Task:
