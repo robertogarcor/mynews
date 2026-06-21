@@ -1,6 +1,9 @@
 # Changelog
 
 ## [2026-06-21]
+- docs: add sources.yaml.example and update README (ae85740)
+- docs: add task 15 to TASKS.md (260dff4)
+- docs: update changelog (1b6f115)
 - refactor: move code to src/ package (5eb82e4)
 - docs: mark task 14 as completed (6c16c31)
 - docs: update changelog (2b30cc1)
