@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-21]
+- docs: fix verification rule wording (b5e9995)
+- docs: update changelog (6008e5e)
 - docs: add app execution test to verification rules (c4670f5)
 - docs: add task 16 (b456bd1)
 - docs: update changelog (e292ddf)
