@@ -10,7 +10,8 @@ dist/
 build/
 .venv/
 
-# IDE
+# Package managers
+uv.lock
 .vscode/
 .idea/
 

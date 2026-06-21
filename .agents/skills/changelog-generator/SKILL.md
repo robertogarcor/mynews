@@ -26,15 +26,6 @@ chmod +x .agents/skills/changelog-generator/scripts/update_changelog.sh
 .agents/skills/changelog-generator/scripts/update_changelog.sh HISTORY.md
 ```
 
-### Windows (PowerShell)
-```powershell
-# Run
-powershell -ExecutionPolicy Bypass -File .agents/skills/changelog-generator/scripts/update_changelog.ps1
-
-# Customize output file
-powershell -ExecutionPolicy Bypass -File .agents/skills/changelog-generator/scripts/update_changelog.ps1 -ChangelogFile "HISTORY.md"
-```
-
 ## Changelog Structure
 The generated file follows a simple and readable format:
 - Level 2 headers with the commit date `## [YYYY-MM-DD]`.

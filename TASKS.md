@@ -7,4 +7,9 @@
 5. [x] Crear CHANGELOG.md — 2026-06-19
 6. [x] Crear TASKS.md — 2026-06-19
 7. [x] Implementar pipeline CrewAI completo — 2026-06-19
-8. [ ] Configurar modelos OpenRouter en agents (lee de .env)
+8. [x] Configurar modelos agents (lee de .env) — 2026-06-19
+9. [x] Fix deliver agent: tool @tool wrapper + asignar tools + logging — 2026-06-20
+10. [x] Limpiar tools: eliminar wrappers redundantes, funciones que no funcionan con @tool — 2026-06-21
+11. [x] Añadir requirements.txt y sección OpenAI en .env.example — 2026-06-21
+12. [x] Reescribir README.md como guía de puesta en marcha — 2026-06-21
+13. [x] Añadir uv.lock a .gitignore — 2026-06-21

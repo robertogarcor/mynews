@@ -26,10 +26,15 @@ process_task:
 
 deliver_task:
   description: >
-    Send the AI news summary via email to the configured recipient.
-    Use the email tool to send a well-formatted newsletter with
-    a proper subject line containing today's date. The email body
-    should be the processed markdown summary.
+    Send the AI news newsletter via email to the configured recipient.
+
+    CRITICAL INSTRUCTIONS:
+    - You MUST call the `send_newsletter_email` tool with the newsletter content from the processor task.
+    - Do NOT simulate or pretend to send the email. Actually call the tool.
+    - The tool expects a single parameter: the full markdown newsletter content as a string.
+    - Pass the raw newsletter content directly to the tool without modification.
+
+    Example: send_newsletter_email(newsletter_content="# AI News\n\n...")
   expected_output: >
     Confirmation that the email was sent successfully with the
     recipient address and subject line.

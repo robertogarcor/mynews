@@ -55,11 +55,10 @@ Definir → OpenCode implementa → Test → Niobe valida → Commit
 ### Reglas
 
 1. Cada tarea debe tener tests
-2. No se commitea hasta verificar que los tests pasan
+2. No se commitea hasta verificar que los tests pasan y sea a probado la funcionalidad
 3. Commits atómicos — uno por tarea completada y verificada
 4. Código validado por Niobe antes de aceptar
 5. Si falta contexto, consultar Engram mediante `mem_search` o `mem_context`
-6. Si OpenCode necesita saber algo nuevo, crear/actualizar el skill pertinente
 
 
 ## Gestión de Tareas
@@ -85,15 +84,13 @@ Las tareas se registran en [`TASKS.md`](./TASKS.md). flujo:
 
 ## Changelog
 
-Al completar una tarea (antes de marcarla como `[x]`), añadir entrada al [`CHANGELOG.md`](./CHANGELOG.md):
+El [`CHANGELOG.md`](./CHANGELOG.md) se genera automáticamente con la skill `changelog-generator`. Ejecutar `.agents/skills/changelog-generator/scripts/update_changelog.sh` después de cada commit.
 
+Formato:
 ```
-## [Unreleased]
-### Added / Fixed / Changed
-- Descripción breve de lo hecho
+## [YYYY-MM-DD]
+- Mensaje del commit (hash)
 ```
-
-Mantener lo más reciente arriba. Solo entradas por tareas completadas, no planes.
 
 ## Skills Disponibles
 
@@ -106,6 +103,5 @@ Mantener lo más reciente arriba. Solo entradas por tareas completadas, no plane
 
 ## Pendiente de Definir
 
-- [ ] Remitente/destinatario del email
 - [ ] Remoto Git (cuando sea necesario)
 

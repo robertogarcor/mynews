@@ -1,3 +1,18 @@
+# ⭐ FUENTES DE NOTICIAS
+# Edita este archivo para configurar de dónde extraer noticias.
+#
+# Añadir un canal YouTube:
+#   - name: Nombre descriptivo
+#     channel_id: ID del canal (lo puedes ver en la URL del canal)
+#
+# Añadir un feed RSS:
+#   - name: Nombre descriptivo
+#     url: URL del feed RSS
+#
+# Quitar fuentes: simplemente elimina el bloque correspondiente.
+#
+# NOTA: Cada canal/feed = una llamada HTTP. Más fuentes = más tiempo.
+
 youtube_channels:
   - name: Two Minute Papers
     channel_id: UCbfYPyITM-8l7tCEIBIOf_Q
