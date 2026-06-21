@@ -1,6 +1,9 @@
 # Changelog
 
 ## [2026-06-21]
+- docs: add app execution test to verification rules (c4670f5)
+- docs: add task 16 (b456bd1)
+- docs: update changelog (e292ddf)
 - docs: add sources.yaml.example and update README (ae85740)
 - docs: add task 15 to TASKS.md (260dff4)
 - docs: update changelog (1b6f115)
