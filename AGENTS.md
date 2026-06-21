@@ -55,7 +55,9 @@ Definir → OpenCode implementa → Test → Niobe valida → Commit
 ### Reglas
 
 1. Cada tarea debe tener tests
-2. No se commitea hasta verificar que los tests pasan y sea a probado la funcionalidad
+2. No se commitea hasta verificar que:
+   - Tests pasan (`python -m pytest tests/ -q`)
+   - La app ejecuta sin errores de import (`python main.py`)
 3. Commits atómicos — uno por tarea completada y verificada
 4. Código validado por Niobe antes de aceptar
 5. Si falta contexto, consultar Engram mediante `mem_search` o `mem_context`
