@@ -14,3 +14,4 @@
 12. [x] Reescribir README.md como guía de puesta en marcha — 2026-06-21
 13. [x] Añadir uv.lock a .gitignore — 2026-06-21
 14. [x] Migrar a estructura flat (eliminar src/) — 2026-06-21
+15. [x] Mover código a paquete src/ (main.py en raíz) — 2026-06-21
