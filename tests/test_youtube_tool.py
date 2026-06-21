@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from tools.youtube_tool import fetch_youtube_feed, _parse_youtube_feed
+from src.tools.youtube_tool import fetch_youtube_feed, _parse_youtube_feed
 
 SAMPLE_YOUTUBE_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015"
@@ -54,7 +54,7 @@ class TestParseYouTubeFeed:
 
 
 class TestFetchYouTubeFeed:
-    @patch("tools.youtube_tool.requests.get")
+    @patch("src.tools.youtube_tool.requests.get")
     def test_successful_fetch(self, mock_get):
         mock_response = MagicMock()
         mock_response.text = SAMPLE_YOUTUBE_XML
@@ -65,7 +65,7 @@ class TestFetchYouTubeFeed:
         assert len(videos) == 2
         mock_get.assert_called_once()
 
-    @patch("tools.youtube_tool.requests.get")
+    @patch("src.tools.youtube_tool.requests.get")
     def test_passes_correct_url(self, mock_get):
         mock_response = MagicMock()
         mock_response.text = SAMPLE_YOUTUBE_XML

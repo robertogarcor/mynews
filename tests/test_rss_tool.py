@@ -6,7 +6,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from tools.rss_tool import fetch_rss_feed, _parse_rss_feed
+from src.tools.rss_tool import fetch_rss_feed, _parse_rss_feed
 
 
 class TestParseRSSFeed:
@@ -43,7 +43,7 @@ class TestParseRSSFeed:
 
 
 class TestFetchRSSFeed:
-    @patch("tools.rss_tool.feedparser.parse")
+    @patch("src.tools.rss_tool.feedparser.parse")
     def test_successful_fetch(self, mock_parse):
         mock_feed = MagicMock()
         mock_feed.get.return_value = [

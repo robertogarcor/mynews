@@ -11,9 +11,9 @@ from pathlib import Path
 from crewai import Agent, Crew, Process, Task, LLM
 from crewai.project import CrewBase, agent, crew, task
 
-from tools.email_tool import send_newsletter_email
-from tools.youtube_tool import fetch_youtube_feed
-from tools.rss_tool import fetch_rss_feed
+from src.tools.email_tool import send_newsletter_email
+from src.tools.youtube_tool import fetch_youtube_feed
+from src.tools.rss_tool import fetch_rss_feed
 
 logger = logging.getLogger(__name__)
 

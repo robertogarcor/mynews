@@ -7,7 +7,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from crew import MiNewsCrew
+from src.crew import MiNewsCrew
 
 
 def main() -> None:
