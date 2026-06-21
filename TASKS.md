@@ -13,4 +13,4 @@
 11. [x] Añadir requirements.txt y sección OpenAI en .env.example — 2026-06-21
 12. [x] Reescribir README.md como guía de puesta en marcha — 2026-06-21
 13. [x] Añadir uv.lock a .gitignore — 2026-06-21
-14. [ ] Migrar a estructura flat (eliminar src/) — 2026-06-21
+14. [x] Migrar a estructura flat (eliminar src/) — 2026-06-21
