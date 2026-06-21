@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-21]
+- docs: remove project structure from README (d3e696c)
+- docs: update changelog (818d0e2)
 - refactor: flatten project structure (remove src/) (a03f5d2)
 - docs: update changelog with real commit hash, remove uv.lock (74a094e)
 - refactor: clean up tools, tests and project structure (06f8d5c)
