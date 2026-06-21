@@ -15,3 +15,4 @@
 13. [x] Añadir uv.lock a .gitignore — 2026-06-21
 14. [x] Migrar a estructura flat (eliminar src/) — 2026-06-21
 15. [x] Mover código a paquete src/ (main.py en raíz) — 2026-06-21
+16. [x] Crear sources.yaml.example y actualizar README — 2026-06-21
