@@ -1,0 +1,20 @@
+# Fuentes de noticias
+# Copia este archivo a src/config/sources.yaml y edita con tus canales.
+#
+# Formato YouTube:
+#   - name: Nombre descriptivo
+#     channel_id: ID del canal
+#
+# Formato RSS:
+#   - name: Nombre descriptivo
+#     url: URL del feed RSS
+#
+# NOTA: Cada canal/feed = una llamada HTTP.
+
+youtube_channels:
+  - name: Ejemplo Canal
+    channel_id: UCXXXXXXXXXXXXXXXX
+
+rss_feeds:
+  - name: Ejemplo Feed
+    url: https://ejemplo.com/feed.xml

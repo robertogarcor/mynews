@@ -40,7 +40,10 @@ Consulta las instrucciones dentro de `.env.example` para cada campo.
 
 ### 4. Configurar fuentes de noticias
 
-Edita `config/sources.yaml` con los canales y feeds que quieras monitorizar. El archivo tiene instrucciones dentro.
+Copia `sources.yaml.example` a `src/config/sources.yaml` y edita con tus canales:
+```bash
+cp sources.yaml.example src/config/sources.yaml
+```
 
 > **Nota:** Cada canal/feed añadido = una llamada HTTP. Más fuentes = más tiempo de ejecución.
 
