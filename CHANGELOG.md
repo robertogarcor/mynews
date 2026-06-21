@@ -1,6 +1,9 @@
 # Changelog
 
 ## [2026-06-21]
+- refactor: move code to src/ package (5eb82e4)
+- docs: mark task 14 as completed (6c16c31)
+- docs: update changelog (2b30cc1)
 - docs: remove project structure from README (d3e696c)
 - docs: update changelog (818d0e2)
 - refactor: flatten project structure (remove src/) (a03f5d2)
