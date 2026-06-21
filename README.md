@@ -51,35 +51,6 @@ uv run python main.py      # si usas uv
 python main.py             # si usas pip
 ```
 
-## 📁 Estructura del proyecto
-
-```
-mynews/
-├── .env                  # Credenciales (NO compartir)
-├── .env.example          # Plantilla de credenciales
-├── requirements.txt      # Dependencias Python (para pip)
-├── pyproject.toml        # Dependencias y config (para uv)
-├── README.md             # Este archivo
-├── AGENTS.md             # Protocolo para agentes de código
-├── SPEC.md               # Especificación técnica
-├── CHANGELOG.md          # Historial de cambios
-├── TASKS.md              # Tareas pendientes/completadas
-│
-├── main.py               # Entry point
-├── crew.py               # Agentes CrewAI
-├── tools/
-│   ├── youtube_tool.py
-│   ├── rss_tool.py
-│   └── email_tool.py
-│
-├── config/
-│   ├── agents.yaml       # Roles y configuración de agentes
-│   ├── tasks.yaml        # Definición de tareas
-│   └── sources.yaml      # ⭐ CANALES Y FEEDS (editar aquí)
-│
-└── tests/                # Tests unitarios
-```
-
 ## 🔧 Archivos de configuración
 
 | Archivo | ¿Qué es? | ¿Editarlo? |
