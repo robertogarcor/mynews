@@ -20,7 +20,7 @@ Fuentes (YouTube + RSS) → Extractor → Processor → Deliver → Email
 | `processor` | Resume, filtra y agrupa las noticias |
 | `deliver` | Envía el resumen por correo electrónico |
 
-Definidos en `src/mynews/config/agents.yaml`, implementados en `src/mynews/crew.py`.
+Definidos en `config/agents.yaml`, implementados en `crew.py`.
 
 ### OpenCode (codificación)
 
@@ -84,7 +84,7 @@ Las tareas se registran en [`TASKS.md`](./TASKS.md). flujo:
 
 ## Changelog
 
-El [`CHANGELOG.md`](./CHANGELOG.md) se genera automáticamente con la skill `changelog-generator`. Ejecutar `.agents/skills/changelog-generator/scripts/update_changelog.sh` después de cada commit.
+El [`CHANGELOG.md`](./CHANGELOG.md) se genera automáticamente con la skill `changelog-generator`. Ejecutar `python .agents/skills/changelog-generator/scripts/update_changelog.py` después de cada commit.
 
 Formato:
 ```

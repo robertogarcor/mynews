@@ -7,12 +7,12 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from mynews.crew import MiNewsCrew
+from crew import MiNewsCrew
 
 
 def main() -> None:
     """Run the Mi News CrewAI pipeline."""
-    env_path = Path(__file__).parent.parent.parent / ".env"
+    env_path = Path(__file__).parent / ".env"
     load_dotenv(env_path)
 
     crew_instance = MiNewsCrew()

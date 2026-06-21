@@ -16,14 +16,12 @@ cd mynews
 
 Con `uv` (recomendado):
 ```bash
-uv venv
-source .venv/bin/activate
-uv pip install -e .
+uv sync
 ```
 
 Con `pip` (alternativa):
 ```bash
-python3 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -42,15 +40,15 @@ Consulta las instrucciones dentro de `.env.example` para cada campo.
 
 ### 4. Configurar fuentes de noticias
 
-Edita `src/mynews/config/sources.yaml` con los canales y feeds que quieras monitorizar. El archivo tiene instrucciones dentro.
+Edita `config/sources.yaml` con los canales y feeds que quieras monitorizar. El archivo tiene instrucciones dentro.
 
 > **Nota:** Cada canal/feed añadido = una llamada HTTP. Más fuentes = más tiempo de ejecución.
 
 ### 5. Ejecutar
 
 ```bash
-uv run python -m mynews.main    # si usas uv
-python -m mynews.main           # si usas pip
+uv run python main.py      # si usas uv
+python main.py             # si usas pip
 ```
 
 ## 📁 Estructura del proyecto
@@ -67,15 +65,14 @@ mynews/
 ├── CHANGELOG.md          # Historial de cambios
 ├── TASKS.md              # Tareas pendientes/completadas
 │
-├── src/mynews/
-│   ├── main.py           # Entry point
-│   ├── crew.py           # Agentes CrewAI
-│   └── tools/
-│       ├── youtube_tool.py
-│       ├── rss_tool.py
-│       └── email_tool.py
+├── main.py               # Entry point
+├── crew.py               # Agentes CrewAI
+├── tools/
+│   ├── youtube_tool.py
+│   ├── rss_tool.py
+│   └── email_tool.py
 │
-├── src/mynews/config/
+├── config/
 │   ├── agents.yaml       # Roles y configuración de agentes
 │   ├── tasks.yaml        # Definición de tareas
 │   └── sources.yaml      # ⭐ CANALES Y FEEDS (editar aquí)

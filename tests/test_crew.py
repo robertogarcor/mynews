@@ -10,9 +10,9 @@ import yaml
 
 import pytest
 
-from mynews.crew import MiNewsCrew, load_yaml
+from crew import MiNewsCrew, load_yaml
 
-CONFIG_DIR = Path(__file__).parent.parent / "src" / "mynews" / "config"
+CONFIG_DIR = Path(__file__).parent.parent / "config"
 
 
 class TestCrewStructure:

@@ -10,10 +10,10 @@ import pytest
 class TestMain:
     """Tests for main.py."""
 
-    @patch("mynews.main.load_dotenv")
-    @patch("mynews.main.MiNewsCrew")
+    @patch("main.load_dotenv")
+    @patch("main.MiNewsCrew")
     def test_calls_crew_kickoff(self, mock_crew_class: MagicMock, mock_load_dotenv: MagicMock) -> None:
-        from mynews.main import main
+        from main import main
 
         mock_crew = MagicMock()
         mock_result = MagicMock()

@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from mynews.tools.email_tool import send_newsletter_email, _get_smtp_config, _send_email
+from tools.email_tool import send_newsletter_email, _get_smtp_config, _send_email
 
 
 class TestGetSmtpConfig:
@@ -31,7 +31,7 @@ class TestGetSmtpConfig:
 
 
 class TestSendEmail:
-    @patch("mynews.tools.email_tool.smtplib.SMTP")
+    @patch("tools.email_tool.smtplib.SMTP")
     def test_sends_email(self, mock_smtp_class):
         mock_server = MagicMock()
         mock_smtp_class.return_value.__enter__ = MagicMock(return_value=mock_server)

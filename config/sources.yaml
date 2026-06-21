@@ -1,0 +1,33 @@
+# ⭐ FUENTES DE NOTICIAS
+# Edita este archivo para configurar de dónde extraer noticias.
+#
+# Añadir un canal YouTube:
+#   - name: Nombre descriptivo
+#     channel_id: ID del canal (lo puedes ver en la URL del canal)
+#
+# Añadir un feed RSS:
+#   - name: Nombre descriptivo
+#     url: URL del feed RSS
+#
+# Quitar fuentes: simplemente elimina el bloque correspondiente.
+#
+# NOTA: Cada canal/feed = una llamada HTTP. Más fuentes = más tiempo.
+
+youtube_channels:
+  - name: mouredev
+    channel_id: UCxPD7bsocoAMq8Dj18kmGyQ
+  - name: faztcode
+    channel_id: UCX9NJ471o7Wie1DQe94RVIg
+  - name: devexpert_io
+    channel_id: UCV31octs5hft6bZmokUgQlA
+  - name: alejavirivera
+    channel_id: UCxcDzs-4quJV4QsairlFYNg
+  - name: Julio Andres Dev
+    channel_id: UCUbM8ymAF-0fKsl75Riv6ZA
+    
+
+#rss_feeds:
+#  - name: MarkTechPost
+#    url: https://www.marktechpost.com/feed/
+#  - name: Hugging Face Blog
+#    url: https://huggingface.co/blog/feed.xml
