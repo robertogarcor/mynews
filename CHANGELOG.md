@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-23]
+- feat: make SMTP timeout configurable via env (61b03f1)
+- docs: update changelog (ab5372f)
 - feat: support multiple email recipients (73e4a53)
 - docs: update changelog (a8098a0)
 - docs: add tasks 17-21 to TASKS.md (6f5dcbc)
