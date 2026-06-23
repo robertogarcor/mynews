@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import smtplib
 from datetime import date
@@ -9,6 +10,9 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
 from crewai.tools import tool
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+
+logger = logging.getLogger(__name__)
 
 
 def _get_smtp_config() -> dict[str, str]:
@@ -38,6 +42,27 @@ def _build_email(
     return msg
 
 
+@retry(
+    stop=stop_after_attempt(2),
+    wait=wait_exponential(multiplier=1, min=2, max=10),
+    retry=retry_if_exception_type((smtplib.SMTPException, ConnectionError, TimeoutError)),
+    reraise=True,
+)
+def _send_email_with_retry(
+    host: str,
+    port: int,
+    sender: str,
+    password: str,
+    msg: MIMEMultipart,
+) -> None:
+    with smtplib.SMTP(host, port, timeout=30) as server:
+        server.ehlo()
+        server.starttls()
+        server.ehlo()
+        server.login(sender, password)
+        server.sendmail(sender, [msg["To"]], msg.as_string())
+
+
 def _send_email(
     subject: str,
     body: str,
@@ -55,18 +80,24 @@ def _send_email(
 
     msg = _build_email(subject, body, sender, recipient, is_html=is_html)
 
-    with smtplib.SMTP(host, port) as server:
-        server.ehlo()
-        server.starttls()
-        server.ehlo()
-        server.login(sender, password)
-        server.sendmail(sender, [recipient], msg.as_string())
-
-    return {
-        "status": "sent",
-        "recipient": recipient,
-        "subject": subject,
-    }
+    try:
+        logger.info("Sending email to %s", recipient)
+        _send_email_with_retry(host, port, sender, password, msg)
+        logger.info("Email sent successfully to %s", recipient)
+        return {
+            "status": "sent",
+            "recipient": recipient,
+            "subject": subject,
+        }
+    except smtplib.SMTPAuthenticationError as e:
+        logger.error("SMTP authentication failed: %s", e)
+        raise
+    except smtplib.SMTPException as e:
+        logger.error("SMTP error sending email: %s", e)
+        raise
+    except Exception as e:
+        logger.error("Unexpected error sending email: %s", e)
+        raise
 
 
 @tool
