@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-23]
+- docs: update SPEC.md with logging, robustness, and config sections (25b8fd8)
+- docs: update changelog (e2b5d25)
 - feat: make SMTP timeout configurable via env (61b03f1)
 - docs: update changelog (ab5372f)
 - feat: support multiple email recipients (73e4a53)
