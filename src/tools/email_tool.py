@@ -56,7 +56,8 @@ def _send_email_with_retry(
     msg: MIMEMultipart,
     recipients: list[str],
 ) -> None:
-    with smtplib.SMTP(host, port, timeout=30) as server:
+    timeout = int(os.environ.get("SMTP_TIMEOUT", "30"))
+    with smtplib.SMTP(host, port, timeout=timeout) as server:
         server.ehlo()
         server.starttls()
         server.ehlo()
