@@ -37,7 +37,7 @@ Formato de feed: `https://www.youtube.com/feeds/videos.xml?channel_id=<CHANNEL_I
 ### APIs (fase posterior)
 - NewsAPI (si es necesario añadir cobertura)
 
-Añadir nuevas fuentes en `src/mynews/config/sources.yaml`
+Añadir nuevas fuentes en `src/config/sources.yaml` (copiar de `sources.yaml.example`).
 
 ## Tema Central
 
@@ -72,9 +72,10 @@ Investigación y opiniones de expertos solo si son relevantes para estas áreas.
 
 ## Entorno de Desarrollo
 
-- **Entorno virtual:** `uv venv` (Python >=3.10, <3.14)
-- **Dependencias:** gestionadas con `uv` (`pyproject.toml` + `uv sync`)
-- **Ejecución:** siempre dentro del entorno virtual (`.venv/`)
+- **Gestor de paquetes:** `uv` (`pyproject.toml` + `uv sync`)
+- **Entorno virtual:** creado automáticamente por `uv sync`
+- **Python:** `>=3.10, <3.14`
+- **Ejecución:** `python main.py` (desde la raíz del proyecto)
 
 ## Modelos (LLM)
 
@@ -92,9 +93,25 @@ Cada agente puede usar un modelo diferente según sus necesidades:
 
 **Variables de entorno:**
 ```
-OPENROUTER_API_KEY=sk-or-...
-OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+PROVIDER_API_KEY=sk-or-...
+PROVIDER_BASE_URL=https://openrouter.ai/api/v1
+PROVIDER_MODEL_EXTRACTOR=openrouter/model-name
+PROVIDER_MODEL_PROCESSOR=openrouter/model-name
+PROVIDER_MODEL_DELIVER=openrouter/model-name
 ```
+
+## Logging y Robustez
+
+- **Logging:** timestamps automáticos, configurable con `CREWAI_LOGGING_LEVEL`
+- **Retry:** tenacity para YouTube (3 intentos) y email (2 intentos)
+- **Timeouts:** configurables via env (`YOUTUBE_TIMEOUT`, `SMTP_TIMEOUT`)
+- **Error handling:** excepciones controladas en cada tool, mensajes informativos
+
+## Configuración
+
+- **sources.yaml:** plantilla en `sources.yaml.example`, usuario copia a `src/config/sources.yaml`
+- **Múltiples destinatarios:** `RECIPIENT_EMAIL=a@x.com,b@x.com` (separados por comas)
+- **.env.example:** incluye todas las variables disponibles con valores por defecto
 
 ## Reglas de Codificación Python
 
