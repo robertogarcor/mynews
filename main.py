@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-import sys
+import logging
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -14,6 +15,15 @@ def main() -> None:
     """Run the Mi News CrewAI pipeline."""
     env_path = Path(__file__).parent / ".env"
     load_dotenv(env_path)
+
+    logging.basicConfig(
+        level=os.environ.get("CREWAI_LOGGING_LEVEL", "INFO"),
+        format="[%(asctime)s] %(levelname)s %(name)s: %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
+
+    logger = logging.getLogger(__name__)
+    logger.info("Starting Mi News pipeline")
 
     crew_instance = MiNewsCrew()
     result = crew_instance.crew().kickoff()
