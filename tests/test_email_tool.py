@@ -45,7 +45,7 @@ class TestSendEmail:
         result = _send_email(subject="Test", body="Hello", config=config)
 
         assert result["status"] == "sent"
-        assert result["recipient"] == "recipient@test.com"
+        assert result["recipients"] == ["recipient@test.com"]
         mock_send.assert_called_once()
 
     @patch("src.tools.email_tool._send_email_with_retry")

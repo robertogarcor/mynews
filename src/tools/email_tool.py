@@ -30,13 +30,13 @@ def _build_email(
     subject: str,
     body: str,
     sender: str,
-    recipient: str,
+    recipients: list[str],
     is_html: bool = False,
 ) -> MIMEMultipart:
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
     msg["From"] = sender
-    msg["To"] = recipient
+    msg["To"] = ", ".join(recipients)
     content_type = "html" if is_html else "plain"
     msg.attach(MIMEText(body, content_type, "utf-8"))
     return msg
@@ -54,13 +54,14 @@ def _send_email_with_retry(
     sender: str,
     password: str,
     msg: MIMEMultipart,
+    recipients: list[str],
 ) -> None:
     with smtplib.SMTP(host, port, timeout=30) as server:
         server.ehlo()
         server.starttls()
         server.ehlo()
         server.login(sender, password)
-        server.sendmail(sender, [msg["To"]], msg.as_string())
+        server.sendmail(sender, recipients, msg.as_string())
 
 
 def _send_email(
@@ -73,20 +74,23 @@ def _send_email(
         config = _get_smtp_config()
 
     sender = config["EMAIL_USER"]
-    recipient = config["RECIPIENT_EMAIL"]
+    recipients = [
+	email.strip()
+	for email in config["RECIPIENT_EMAIL"].split(",")
+    ]
     host = config["SMTP_HOST"]
     port = int(config["SMTP_PORT"])
     password = config["EMAIL_PASS"]
 
-    msg = _build_email(subject, body, sender, recipient, is_html=is_html)
+    msg = _build_email(subject, body, sender, recipients, is_html=is_html)
 
     try:
-        logger.info("Sending email to %s", recipient)
-        _send_email_with_retry(host, port, sender, password, msg)
-        logger.info("Email sent successfully to %s", recipient)
+        logger.info("Sending email to %s", recipients)
+        _send_email_with_retry(host, port, sender, password, msg, recipients)
+        logger.info("Email sent successfully to %s", recipients)
         return {
             "status": "sent",
-            "recipient": recipient,
+            "recipients": recipients,
             "subject": subject,
         }
     except smtplib.SMTPAuthenticationError as e:
