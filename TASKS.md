@@ -16,3 +16,8 @@
 14. [x] Migrar a estructura flat (eliminar src/) — 2026-06-21
 15. [x] Mover código a paquete src/ (main.py en raíz) — 2026-06-21
 16. [x] Crear sources.yaml.example y actualizar README — 2026-06-21
+17. [x] Añadir logging central en main.py — 2026-06-21
+18. [x] Añadir logging, error handling y retry a youtube_tool — 2026-06-21
+19. [x] Añadir logging y error handling a rss_tool — 2026-06-21
+20. [x] Añadir logging, error handling y retry a email_tool — 2026-06-21
+21. [x] Añadir tests de edge cases para tools — 2026-06-21
