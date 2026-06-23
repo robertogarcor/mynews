@@ -1,6 +1,14 @@
 # Changelog
 
+## [2026-06-23]
+- docs: add tasks 17-21 to TASKS.md (6f5dcbc)
+- test: add edge case tests for tools (98f7da0)
+- feat: add logging, error handling and retry to email tool (f4a7838)
+- feat: add logging, error handling to rss tool (f363262)
+- feat: add logging, error handling and retry to youtube tool (db5942f)
+- feat: add central logging configuration (7a72f49)
 ## [2026-06-21]
+- docs: update changelog (1beedb9)
 - docs: fix verification rule wording (b5e9995)
 - docs: update changelog (6008e5e)
 - docs: add app execution test to verification rules (c4670f5)
