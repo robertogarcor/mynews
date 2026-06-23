@@ -54,3 +54,24 @@ class TestFetchRSSFeed:
         items = fetch_rss_feed.run("https://example.com/feed", source_name="Test")
         assert len(items) == 1
         mock_parse.assert_called_once_with("https://example.com/feed")
+
+    @patch("src.tools.rss_tool.feedparser.parse")
+    def test_bozo_feed_returns_empty(self, mock_parse):
+        mock_feed = MagicMock()
+        mock_feed.bozo = True
+        mock_feed.bozo_exception = "Invalid feed"
+        mock_feed.entries = []
+        mock_parse.return_value = mock_feed
+
+        items = fetch_rss_feed.run("https://example.com/invalid", source_name="Invalid")
+        assert items == []
+
+    @patch("src.tools.rss_tool.feedparser.parse")
+    def test_empty_entries_returns_empty(self, mock_parse):
+        mock_feed = MagicMock()
+        mock_feed.bozo = False
+        mock_feed.entries = []
+        mock_parse.return_value = mock_feed
+
+        items = fetch_rss_feed.run("https://example.com/empty", source_name="Empty")
+        assert items == []

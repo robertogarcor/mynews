@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import smtplib
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -31,12 +32,8 @@ class TestGetSmtpConfig:
 
 
 class TestSendEmail:
-    @patch("src.tools.email_tool.smtplib.SMTP")
-    def test_sends_email(self, mock_smtp_class):
-        mock_server = MagicMock()
-        mock_smtp_class.return_value.__enter__ = MagicMock(return_value=mock_server)
-        mock_smtp_class.return_value.__exit__ = MagicMock(return_value=False)
-
+    @patch("src.tools.email_tool._send_email_with_retry")
+    def test_sends_email(self, mock_send):
         config = {
             "SMTP_HOST": "smtp.test.com",
             "SMTP_PORT": "587",
@@ -49,5 +46,34 @@ class TestSendEmail:
 
         assert result["status"] == "sent"
         assert result["recipient"] == "recipient@test.com"
-        mock_server.login.assert_called_once_with("sender@test.com", "pass123")
-        mock_server.sendmail.assert_called_once()
+        mock_send.assert_called_once()
+
+    @patch("src.tools.email_tool._send_email_with_retry")
+    def test_smtp_auth_error_raises(self, mock_send):
+        mock_send.side_effect = smtplib.SMTPAuthenticationError(535, b"Auth failed")
+
+        config = {
+            "SMTP_HOST": "smtp.test.com",
+            "SMTP_PORT": "587",
+            "EMAIL_USER": "sender@test.com",
+            "EMAIL_PASS": "wrongpass",
+            "RECIPIENT_EMAIL": "recipient@test.com",
+        }
+
+        with pytest.raises(smtplib.SMTPAuthenticationError):
+            _send_email(subject="Test", body="Hello", config=config)
+
+    @patch("src.tools.email_tool._send_email_with_retry")
+    def test_smtp_exception_raises(self, mock_send):
+        mock_send.side_effect = smtplib.SMTPException("Connection refused")
+
+        config = {
+            "SMTP_HOST": "smtp.test.com",
+            "SMTP_PORT": "587",
+            "EMAIL_USER": "sender@test.com",
+            "EMAIL_PASS": "pass123",
+            "RECIPIENT_EMAIL": "recipient@test.com",
+        }
+
+        with pytest.raises(smtplib.SMTPException):
+            _send_email(subject="Test", body="Hello", config=config)

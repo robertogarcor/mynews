@@ -5,6 +5,7 @@ from __future__ import annotations
 from unittest.mock import MagicMock, patch
 
 import pytest
+import requests
 
 from src.tools.youtube_tool import fetch_youtube_feed, _parse_youtube_feed
 
@@ -75,3 +76,29 @@ class TestFetchYouTubeFeed:
         fetch_youtube_feed.run("UC_ABC")
         called_url = mock_get.call_args[0][0]
         assert "channel_id=UC_ABC" in called_url
+
+    @patch("src.tools.youtube_tool._fetch_with_retry")
+    def test_http_404_returns_empty(self, mock_fetch):
+        mock_fetch.side_effect = requests.HTTPError("404 Not Found")
+        videos = fetch_youtube_feed.run("UC_NOT_FOUND", channel_name="NotFound")
+        assert videos == []
+
+    @patch("src.tools.youtube_tool._fetch_with_retry")
+    def test_connection_error_returns_empty(self, mock_fetch):
+        mock_fetch.side_effect = requests.ConnectionError("Connection refused")
+        videos = fetch_youtube_feed.run("UC_ERROR", channel_name="Error")
+        assert videos == []
+
+    @patch("src.tools.youtube_tool._fetch_with_retry")
+    def test_timeout_returns_empty(self, mock_fetch):
+        mock_fetch.side_effect = requests.Timeout("Request timed out")
+        videos = fetch_youtube_feed.run("UC_TIMEOUT", channel_name="Timeout")
+        assert videos == []
+
+    @patch("src.tools.youtube_tool._fetch_with_retry")
+    def test_malformed_xml_returns_empty(self, mock_fetch):
+        mock_response = MagicMock()
+        mock_response.text = "This is not valid XML"
+        mock_fetch.return_value = mock_response
+        videos = fetch_youtube_feed.run("UC_BAD_XML", channel_name="BadXML")
+        assert videos == []
