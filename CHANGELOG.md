@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-23]
+- feat: support multiple email recipients (73e4a53)
+- docs: update changelog (a8098a0)
 - docs: add tasks 17-21 to TASKS.md (6f5dcbc)
 - test: add edge case tests for tools (98f7da0)
 - feat: add logging, error handling and retry to email tool (f4a7838)
