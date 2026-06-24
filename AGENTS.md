@@ -1,5 +1,9 @@
 # Mi News — AGENTS.md
 
+## Especificación Técnica
+
+Ver [`SPEC.md`](./SPEC.md) para detalles técnicos: arquitectura, stack, modelos, reglas de código.
+
 ## Propósito
 
 Sistema multiagente CrewAI que extrae noticias de IA (YouTube + RSS), las procesa y entrega por correo electrónico. Proyecto agente-only, sin frontend.
