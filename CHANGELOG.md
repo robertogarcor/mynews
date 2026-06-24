@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-24]
+- feat: add configurable file logging with rotation (81b5fe7)
+- docs: update changelog (7cd974e)
 - docs: add customization note and cron automation section (f3adead)
 - docs: update changelog (3503e13)
 - feat: add CONTEXT7_API_KEY to env example (a196430)
