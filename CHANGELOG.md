@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-24]
+- feat: add MCP context7 configuration (f00c6da)
+- docs: update changelog (f9192b7)
 - feat: update default channels and enable RSS feeds (711d809)
 - docs: update changelog (0c2d3a4)
 - docs: update AGENTS.md with unified agent role (f56290d)
