@@ -7,7 +7,7 @@ Sistema multiagente que extrae noticias de IA de YouTube y RSS, las procesa y en
 ### 1. Clonar el proyecto
 
 ```bash
-cd /home/hermes/workspace
+cd <tu_directorio_de_trabajo>
 git clone <URL_DEL_REPO> mynews    # o descomprime el zip
 cd mynews
 ```
@@ -22,7 +22,10 @@ uv sync
 Con `pip` (alternativa):
 ```bash
 python -m venv .venv
+# Linux/Mac
 source .venv/bin/activate
+# Windows
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
@@ -59,9 +62,9 @@ python main.py             # si usas pip
 | Archivo | ¿Qué es? | ¿Editarlo? |
 |---------|-----------|-------------|
 | `.env` | Credenciales (API keys, SMTP) | ✅ Sí, obligatorio |
-| `sources.yaml` | Canales YouTube y feeds RSS | ✅ Sí, tus fuentes |
-| `agents.yaml` | Roles de los agentes | ⚠️ Avanzado |
-| `tasks.yaml` | Definiciones de tareas | ⚠️ Avanzado |
+| `src/config/sources.yaml` | Canales YouTube y feeds RSS | ✅ Sí, tus fuentes |
+| `src/config/agents.yaml` | Roles de los agentes | ⚠️ Avanzado |
+| `src/config/tasks.yaml` | Definiciones de tareas | ⚠️ Avanzado |
 
 ## 🧪 Tests
 

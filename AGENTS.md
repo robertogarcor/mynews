@@ -24,7 +24,7 @@ Fuentes (YouTube + RSS) → Extractor → Processor → Deliver → Email
 | `processor` | Resume, filtra y agrupa las noticias |
 | `deliver` | Envía el resumen por correo electrónico |
 
-Definidos en `config/agents.yaml`, implementados en `crew.py`.
+Definidos en `src/config/agents.yaml`, implementados en `crew.py`.
 
 ### OpenCode (codificación)
 
@@ -71,7 +71,7 @@ Definir → OpenCode implementa → Test → Niobe valida → Commit
 
 Las tareas se registran en [`TASKS.md`](./TASKS.md). flujo:
 
-1. Se crea una nueva tarea en `tasks.md` con estado `[ ]`
+1. Se crea una nueva tarea en `TASKS.md` con estado `[ ]`
 2. Se asigna y se codifica
 3. Se testea — tests pasan
 4. Niobe valida el resultado
@@ -106,8 +106,4 @@ Formato:
 | `changelog-generator` | Changelogs automatizados |
 | `github-committer` | Commits semánticos y Git/GitHub |
 | `skill-creator` | Andamiaje de nuevos skills |
-
-## Pendiente de Definir
-
-- [ ] Remoto Git (cuando sea necesario)
 
