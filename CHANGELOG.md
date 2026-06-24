@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-24]
+- docs: update AGENTS.md with unified agent role (f56290d)
+- docs: update changelog (be7a576)
 - docs: fix paths, Windows syntax, remove obsolete sections (65b5184)
 - docs: update changelog (eb68de4)
 - docs: add SPEC.md reference to AGENTS.md (76c8948)
