@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-24]
+- docs: fix paths, Windows syntax, remove obsolete sections (65b5184)
+- docs: update changelog (eb68de4)
 - docs: add SPEC.md reference to AGENTS.md (76c8948)
 ## [2026-06-23]
 - docs: update changelog (bafdcfc)
