@@ -1,6 +1,9 @@
 # Changelog
 
+## [2026-06-24]
+- docs: add SPEC.md reference to AGENTS.md (76c8948)
 ## [2026-06-23]
+- docs: update changelog (bafdcfc)
 - docs: update SPEC.md with logging, robustness, and config sections (25b8fd8)
 - docs: update changelog (e2b5d25)
 - feat: make SMTP timeout configurable via env (61b03f1)
