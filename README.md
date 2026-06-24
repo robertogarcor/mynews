@@ -2,6 +2,11 @@
 
 Sistema multiagente que extrae noticias de IA de YouTube y RSS, las procesa y envía por email.
 
+> **Personalizable:** Aunque está configurado para noticias de IA, el pipeline 
+> puede adaptarse a cualquier temática. Solo necesitas:
+> - Cambiar canales/feeds en `sources.yaml`
+> - Actualizar las referencias según las preferencias en `agents.yaml` y `tasks.yaml`
+
 ## 🚀 Puesta en marcha
 
 ### 1. Clonar el proyecto
@@ -71,4 +76,20 @@ python main.py             # si usas pip
 ```bash
 uv run pytest tests/ -q      # con uv
 python -m pytest tests/ -q   # con pip
+```
+
+## ⏰ Automatización (Cron)
+
+Para ejecutar el pipeline periódicamente:
+
+### Windows (Task Scheduler)
+1. Abrir "Programador de Tareas"
+2. Crear tarea básica
+3. Acción: `python main.py`
+4. Configurar triggers (ej: cada 3 días)
+
+### Linux/Mac (crontab)
+```bash
+# Ejecutar cada 3 días a las 8:00 AM
+0 8 */3 * * cd /ruta/a/mynews && python main.py
 ```
