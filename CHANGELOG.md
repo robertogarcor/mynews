@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-24]
+- docs: add customization note and cron automation section (f3adead)
+- docs: update changelog (3503e13)
 - feat: add CONTEXT7_API_KEY to env example (a196430)
 - docs: update changelog (7d4bee1)
 - feat: add MCP context7 configuration (f00c6da)
