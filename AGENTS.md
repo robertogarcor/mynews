@@ -26,34 +26,31 @@ Fuentes (YouTube + RSS) → Extractor → Processor → Deliver → Email
 
 Definidos en `src/config/agents.yaml`, implementados en `crew.py`.
 
-### OpenCode (codificación)
+### Agente (codificación, validación y orquestación)
 
-- **Invocación:** `opencode run '...'` para tareas puntuales, o TUI interactiva (`background=true, pty=true`) para trabajo iterativo.
 - **Responsable de:** implementar, testear y refinar el código Python.
 - **Skills:** `crewai`, `changelog-generator`, `github-committer`, `skill-creator` (en `.agents/skills/`)
-- **Acceso a Engram:** Sí — puede consultar memoria persistente para contexto.
-
-### Niobe (validación y orquestación)
-
-- Supervisa el trabajo de OpenCode.
 - Valida código, tests y resultados antes de aceptar una tarea.
 - Puede spawnear subagentes (`delegate_task`) para investigación paralela o verificación.
-- Acceso a Engram, sistema de archivos, terminal, herramientas web y navegador.
 
 ### Subagentes
 
-Niobe puede crearlos cuando una tarea lo requiera:
-- Investigar APIs/herramientas antes de implementar
-- Verificar código en paralelo
-- Ejecutar tests aislados
-- Documentar cambios
+El agente puede crear subagentes para tareas que requieran:
+- Investigación paralela
+- Verificación de código
+- Ejecución de tests aislados
+- Documentación de cambios
+
+Referencias:
+- [Agents — OpenCode Docs](https://opencode.ai/docs/es/agents/)
+- [Skills — OpenCode Docs](https://opencode.ai/docs/skills/)
 
 ## Protocolo de Tareas
 
 ### Flujo obligatorio
 
 ```
-Definir → OpenCode implementa → Test → Niobe valida → Commit
+Definir → Agente implementa → Test → Agente valida → Commit
 ```
 
 ### Reglas
@@ -63,7 +60,7 @@ Definir → OpenCode implementa → Test → Niobe valida → Commit
    - Tests pasan (`python -m pytest tests/ -q`)
    - La app ejecuta correctamente (`python main.py`)
 3. Commits atómicos — uno por tarea completada y verificada
-4. Código validado por Niobe antes de aceptar
+4. Código validado por el agente antes de aceptar
 5. Si falta contexto, consultar Engram mediante `mem_search` o `mem_context`
 
 
@@ -74,7 +71,7 @@ Las tareas se registran en [`TASKS.md`](./TASKS.md). flujo:
 1. Se crea una nueva tarea en `TASKS.md` con estado `[ ]`
 2. Se asigna y se codifica
 3. Se testea — tests pasan
-4. Niobe valida el resultado
+4. El agente valida el resultado
 5. Se commitea
 6. Se marca la tarea como `[x]` con fecha de completado
 
