@@ -14,20 +14,18 @@
 # NOTA: Cada canal/feed = una llamada HTTP. Más fuentes = más tiempo.
 
 youtube_channels:
-  - name: mouredev
-    channel_id: UCxPD7bsocoAMq8Dj18kmGyQ
-  - name: faztcode
-    channel_id: UCX9NJ471o7Wie1DQe94RVIg
-  - name: devexpert_io
-    channel_id: UCV31octs5hft6bZmokUgQlA
-  - name: alejavirivera
-    channel_id: UCxcDzs-4quJV4QsairlFYNg
-  - name: Julio Andres Dev
-    channel_id: UCUbM8ymAF-0fKsl75Riv6ZA
+  - name: Two Minute Papers
+    channel_id: UCbfYPyITM-8l7tCEIBIOf_Q
+  - name: Matt Wolfe
+    channel_id: UCzLUPQb1BBf_9KIFfPFKTOg
+  - name: AI Explained
+    channel_id: UCNJ1Ymd5yFuUPtn21xtRbbw
+  - name: The AI Grid
+    channel_id: UCH8aL7FzrN8bDdkFLqiVnSQ
     
-
-#rss_feeds:
-#  - name: MarkTechPost
-#    url: https://www.marktechpost.com/feed/
-#  - name: Hugging Face Blog
-#    url: https://huggingface.co/blog/feed.xml
+ 
+rss_feeds:
+  - name: MarkTechPost
+    url: https://www.marktechpost.com/feed/
+  - name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
