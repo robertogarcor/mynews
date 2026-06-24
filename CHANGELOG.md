@@ -1,6 +1,8 @@
 # Changelog
 
 ## [2026-06-24]
+- feat: update default channels and enable RSS feeds (711d809)
+- docs: update changelog (0c2d3a4)
 - docs: update AGENTS.md with unified agent role (f56290d)
 - docs: update changelog (be7a576)
 - docs: fix paths, Windows syntax, remove obsolete sections (65b5184)
