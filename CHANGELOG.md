@@ -1,6 +1,9 @@
 # Changelog
 
+## [2026-06-25]
+- refactor: replace custom crewai skill with official crewai (62c4977)
 ## [2026-06-24]
+- docs: update changelog (bd3670a)
 - feat: add configurable file logging with rotation (81b5fe7)
 - docs: update changelog (7cd974e)
 - docs: add customization note and cron automation section (f3adead)
